@@ -78,8 +78,10 @@ struct State {
         for(int r=r1;r<=r2;r++)
             for(int c=c1;c<=c2;c++)
                 if(board[r][c]!=0){
-                    if(r==r1)rf=true; if(r==r2)rb=true;
-                    if(c==c1)cf=true; if(c==c2)cb=true;
+                    if(r==r1) rf=true;
+                    if(r==r2) rb=true;
+                    if(c==c1) cf=true;
+                    if(c==c2) cb=true;
                 }
         return rf&&rb&&cf&&cb;
     }
@@ -519,7 +521,7 @@ public:
 
     vector<int> calculateMove(int myTime, int){
         auto t_start=chrono::high_resolution_clock::now();
-        double budget_ms=300.0;
+        const int FIXED_SIMS=100;
 
         int my_p=my_player();
         MCTSNode* root=new MCTSNode();
@@ -538,7 +540,6 @@ public:
         }
 
         int sims=0;
-        const int FIXED_SIMS=1000;
         for(int i=0;i<FIXED_SIMS;i++){
             simulate(root,my_p);
             sims++;
