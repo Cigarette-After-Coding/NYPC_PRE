@@ -44,7 +44,7 @@ class MCTS:
 
     def _predict(self, game):
         """신경망 추론 - MPS/CPU 자동 처리"""
-        from model import move_to_index, ACTION_SIZE
+        from old_idea.model import move_to_index, ACTION_SIZE
 
         valid_moves = game.get_valid_moves_fast()
         state = game.get_state_tensor()
@@ -76,7 +76,7 @@ class MCTS:
         return p, v.item(), valid_moves
 
     def _expand(self, node, valid_moves, policy):
-        from model import move_to_index
+        from old_idea.model import move_to_index
         for move in valid_moves:
             idx = move_to_index(*move)
             node.children[move] = MCTSNode(parent=node, move=move, prior=float(policy[idx]))

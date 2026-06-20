@@ -16,9 +16,9 @@ import random
 import time
 from tqdm import tqdm
 
-from env import MushroomGame
-from model import MushroomNet, move_to_index, ACTION_SIZE, save_model
-from mcts import MCTS
+from old_idea.env import MushroomGame
+from old_idea.model import MushroomNet, move_to_index, ACTION_SIZE, save_model
+from old_idea.mcts import MCTS
 
 # ================================
 # 하이퍼파라미터
